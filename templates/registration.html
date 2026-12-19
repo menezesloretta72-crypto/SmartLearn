@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduLearn - Student Registration</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{--navy:#14357a;--navy-dark:#0f2a63;--blue:#3b82f6}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);
+    background:linear-gradient(135deg,#eaf1ff 0%,#d6e4ff 100%);
+    min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden
+  }
+  .blob{position:fixed;border-radius:50%;background:rgba(255,255,255,.5);z-index:0;animation:drift 12s ease-in-out infinite}
+  .b1{width:420px;height:420px;left:-120px;top:10%}
+  .b2{width:300px;height:300px;right:-80px;bottom:-60px;animation-delay:3s}
+  .b3{width:160px;height:160px;right:22%;top:8%;animation-delay:6s}
+  @keyframes drift{50%{transform:translate(30px,-30px) scale(1.08)}}
+
+  .navbar{background:#f3f7ff;box-shadow:0 2px 10px rgba(20,53,122,.08);position:relative;z-index:5}
+  .navbar-brand{font-weight:800;color:var(--navy)!important;display:flex;align-items:center;gap:8px}
+  .navbar-brand i{font-size:1.8rem}
+  .nav-link{color:var(--navy)!important;font-weight:600;font-size:.9rem}
+  .nav-link:hover{color:var(--blue)!important}
+  .btn-outline-navy{border:2px solid var(--navy);color:var(--navy);font-weight:600;border-radius:8px;background:#fff;transition:.3s}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff;border:2px solid var(--navy);font-weight:600;border-radius:8px;transition:.3s}
+  .btn-navy:hover{background:var(--navy-dark);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,53,122,.3)}
+
+  main{flex:1;display:flex;align-items:center;position:relative;z-index:2;padding:40px 0}
+
+  /* Clipboard art */
+  .art{text-align:center;perspective:800px}
+  .clip{position:relative;display:inline-block;animation:tilt 6s ease-in-out infinite}
+  .clip .board{font-size:12rem;color:var(--navy)}
+  .clip .pen{position:absolute;right:-20px;top:10px;font-size:5rem;color:#2563eb;transform:rotate(20deg);animation:write 2.5s ease-in-out infinite}
+  .clip .check{position:absolute;left:46px;top:90px;font-size:2.2rem;color:#fff;background:#2563eb;border-radius:6px;padding:0 4px;line-height:1.2}
+  @keyframes tilt{0%,100%{transform:rotateY(-15deg) translateY(0)}50%{transform:rotateY(15deg) translateY(-14px)}}
+  @keyframes write{50%{transform:rotate(8deg) translate(-8px,10px)}}
+
+  /* Card */
+  .reg-card{
+    background:#fff;border-radius:22px;padding:34px;max-width:440px;margin:auto;
+    box-shadow:0 20px 50px rgba(20,53,122,.18);border:1px solid #e6eeff;
+    animation:rise .9s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s ease-out
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(50px) rotateX(15deg)}to{opacity:1;transform:none}}
+  .reg-card .top-ico{font-size:2.3rem;color:var(--navy)}
+  .reg-card h2{font-weight:800;font-size:1.65rem}
+  .input-group-text{background:#f2f6ff;border:1px solid #dbe5fb;border-right:0;color:#4b5f8f}
+  .form-control{background:#f2f6ff;border:1px solid #dbe5fb;border-left:0;padding:11px;color:var(--navy)}
+  .form-control:focus{background:#fff;box-shadow:0 0 0 .2rem rgba(59,130,246,.2);border-color:#93b8f8}
+  .input-group:focus-within .input-group-text{background:#fff;border-color:#93b8f8}
+  .toggle-pass{cursor:pointer;border-left:0;border-right:1px solid #dbe5fb}
+  .btn-reg{padding:12px;font-size:1.05rem;border-radius:10px}
+  .small-link{font-size:.85rem}
+  .small-link a{color:#1d4ed8;font-weight:700;text-decoration:none}
+  .small-link a:hover{text-decoration:underline}
+  .strength{height:5px;border-radius:5px;background:#e3ebfb;overflow:hidden}
+  .strength div{height:100%;width:0;transition:.4s}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill"></i> EduLearn</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+      </ul>
+      <a href="#" class="btn btn-outline-navy btn-sm px-3">Back to Home</a>
+    </div>
+  </div>
+</nav>
+
+<!-- REGISTRATION -->
+<main>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="art">
+          <div class="clip">
+            <i class="bi bi-clipboard2-check-fill board"></i>
+            <i class="bi bi-pen-fill pen"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-8 mx-auto">
+        <div class="reg-card text-center" id="card">
+          <i class="bi bi-person-plus-fill top-ico"></i>
+          <h2 class="mb-4">Student Registration</h2>
+
+          <form id="regForm" novalidate>
+            <div class="input-group mb-3">
+              <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+              <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group mb-3">
+              <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+              <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group mb-3">
+              <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+              <input type="tel" class="form-control" id="phone" placeholder="Phone Number" maxlength="10" required>
+            </div>
+            <div class="input-group mb-2">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input type="password" class="form-control" id="pass" placeholder="Create Password" required>
+              <span class="input-group-text toggle-pass" id="toggle"><i class="bi bi-eye"></i></span>
+            </div>
+            <div class="strength mb-3"><div id="bar"></div></div>
+            <div id="msg" class="text-danger small mb-2" style="min-height:18px"></div>
+            <button type="submit" class="btn btn-navy btn-reg w-100">Register</button>
+          </form>
+
+          <p class="small-link mt-4 mb-0">Already have an account? <a href="#">Login Here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const pass = document.getElementById('pass'), bar = document.getElementById('bar'),
+        card = document.getElementById('card'), msg = document.getElementById('msg');
+
+  // Show / hide password
+  document.getElementById('toggle').addEventListener('click', e => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    e.currentTarget.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+  });
+
+  // Password strength meter
+  pass.addEventListener('input', () => {
+    const v = pass.value; let s = 0;
+    if (v.length >= 6) s++;
+    if (/[A-Z]/.test(v)) s++;
+    if (/[0-9]/.test(v)) s++;
+    if (/[^A-Za-z0-9]/.test(v)) s++;
+    bar.style.width = (s * 25) + '%';
+    bar.style.background = ['#ef4444','#f59e0b','#3b82f6','#22c55e'][Math.max(s - 1, 0)];
+  });
+
+  // Validation (demo only)
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim(),
+          email = document.getElementById('email').value.trim(),
+          phone = document.getElementById('phone').value.trim();
+    let err = '';
+    if (name.length < 3) err = 'Please enter your full name.';
+    else if (!/^\S+@\S+\.\S+$/.test(email)) err = 'Enter a valid email address.';
+    else if (!/^\d{10}$/.test(phone)) err = 'Phone number must be 10 digits.';
+    else if (pass.value.length < 6) err = 'Password must be at least 6 characters.';
+    if (err) {
+      msg.textContent = err;
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      return;
+    }
+    msg.textContent = '';
+    alert('Registration successful (demo)!');
+    e.target.reset(); bar.style.width = 0;
+  });
+
+  // 3D tilt on card
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - .5) * -8;
+    const ry = ((e.clientX - r.left) / r.width - .5) * 8;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+</script>
+</body>
+</html>

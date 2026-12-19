@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduLearn - Online Quiz</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{--navy:#14357a;--navy-dark:#0f2a63;--blue:#3b82f6}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);min-height:100vh;display:flex;flex-direction:column;
+    background:linear-gradient(135deg,#eaf1ff 0%,#d6e4ff 100%);overflow-x:hidden
+  }
+
+  /* NAVBAR */
+  .navbar{background:#f3f7ff;box-shadow:0 2px 10px rgba(20,53,122,.08);position:relative;z-index:5}
+  .navbar-brand{font-weight:800;color:var(--navy)!important;display:flex;align-items:center;gap:8px}
+  .navbar-brand i{font-size:1.8rem}
+  .nav-link{color:var(--navy)!important;font-weight:600;font-size:.9rem}
+  .nav-link:hover{color:var(--blue)!important}
+  .btn-outline-navy{border:2px solid var(--navy);color:var(--navy);font-weight:600;border-radius:8px;background:#fff;transition:.3s}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff;border:2px solid var(--navy);font-weight:600;border-radius:8px;transition:.3s}
+  .btn-navy:hover:not(:disabled){background:var(--navy-dark);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,53,122,.3)}
+  .btn-navy:disabled{opacity:.5}
+
+  /* BANNER */
+  .banner{background:linear-gradient(120deg,#12306f,#1d4ba8);color:#fff;padding:34px 0 90px;position:relative;overflow:hidden}
+  .banner::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;background:#dce8ff;border-radius:50% 50% 0 0/100% 100% 0 0}
+  .banner .trophy{font-size:3.8rem;color:#ffc531;animation:bounce 2.4s ease-in-out infinite;display:inline-block}
+  @keyframes bounce{50%{transform:translateY(-10px) rotate(-6deg);filter:drop-shadow(0 0 14px #ffc531)}}
+  .banner h1{font-weight:800;margin:0;font-size:clamp(1.8rem,4vw,2.4rem)}
+  .banner p{margin:0;opacity:.9}
+
+  main{flex:1;position:relative;margin-top:-70px;z-index:3;padding-bottom:50px}
+
+  /* floating question marks */
+  .qmark{position:absolute;color:#3b82f6;font-weight:800;font-size:4rem;opacity:.9;animation:float 4s ease-in-out infinite;z-index:1}
+  .qm1{right:6%;top:30px}
+  .qm2{right:2%;top:190px;font-size:3.2rem;animation-delay:1s}
+  .qm3{left:6%;top:210px;font-size:3.4rem;animation-delay:2s}
+  @keyframes float{50%{transform:translateY(-16px) rotate(10deg)}}
+
+  /* QUIZ CARD */
+  .quiz-card{
+    background:#fff;border-radius:20px;padding:28px 32px;max-width:640px;margin:auto;position:relative;z-index:2;
+    box-shadow:0 22px 50px rgba(20,53,122,.22);border:1px solid #e3ecff;transition:transform .2s ease-out
+  }
+  .quiz-head{display:flex;justify-content:space-between;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e3ecff}
+  .progress{height:7px;background:#dbe6ff;margin:14px 0 20px}
+  .progress-bar{background:linear-gradient(90deg,var(--blue),#06b6d4);transition:width .5s}
+  .question{font-weight:700;font-size:1.1rem;margin-bottom:16px}
+  .q-body{animation:slide .5s both}
+  @keyframes slide{from{opacity:0;transform:perspective(800px) rotateY(-25deg) translateX(40px)}to{opacity:1;transform:none}}
+
+  .choice{display:flex;align-items:center;gap:12px;padding:11px 16px;margin-bottom:10px;border:2px solid #dbe6ff;border-radius:12px;
+    background:#f7faff;cursor:pointer;transition:.25s;font-weight:500}
+  .choice:hover{transform:translateX(8px);border-color:var(--blue);background:#eef4ff}
+  .choice .radio{width:18px;height:18px;border-radius:50%;border:2px solid #7d95c9;flex-shrink:0;transition:.25s}
+  .choice.selected{border-color:var(--navy);background:#e6eeff}
+  .choice.selected .radio{border-color:var(--navy);background:radial-gradient(var(--navy) 45%,transparent 50%)}
+  .choice.correct{border-color:#22c55e;background:#dcfce7}
+  .choice.correct .radio{border-color:#22c55e;background:radial-gradient(#22c55e 45%,transparent 50%)}
+  .choice.wrong{border-color:#ef4444;background:#fee2e2;animation:shake .4s}
+  .choice.locked{pointer-events:none}
+  @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  /* RESULT */
+  .result{text-align:center;animation:slide .6s both}
+  .result .big{font-size:5rem;color:#ffc531;animation:bounce 2s ease-in-out infinite;display:inline-block}
+  .result h3{font-weight:800}
+  .score-ring{width:120px;height:120px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;
+    font-size:2rem;font-weight:800;background:conic-gradient(var(--blue) var(--p,0%),#dbe6ff 0)}
+  .score-ring span{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+
+  footer{background:var(--navy);color:#fff;padding:14px 0;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill"></i> EduLearn</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Quiz</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="#" class="btn btn-outline-navy btn-sm px-3">Login</a>
+        <a href="#" class="btn btn-navy btn-sm px-3">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="container d-flex align-items-center gap-3">
+    <i class="bi bi-trophy-fill trophy"></i>
+    <div>
+      <h1>Online Quiz</h1>
+      <p>Test Your Knowledge!</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<main>
+  <span class="qmark qm1 d-none d-md-block">?</span>
+  <span class="qmark qm2 d-none d-md-block">?</span>
+  <span class="qmark qm3 d-none d-md-block">?</span>
+
+  <div class="container">
+    <div class="quiz-card" id="card">
+      <div id="quiz">
+        <div class="quiz-head">
+          <span id="qno">Question 1 of 5</span>
+          <span>Score: <span id="score">0</span></span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="bar"></div></div>
+        <div class="q-body" id="body"></div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <small class="text-secondary" id="hint"></small>
+          <button class="btn btn-navy px-4" id="next" disabled>Next <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+      <div id="result" class="result d-none"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>&copy; <span id="yr"></span> EduLearn. All Rights Reserved.</span>
+    <span>Learn &bull; Grow &bull; Achieve</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const QUESTIONS = [
+    { q:"Which language is mostly used for web development?", o:["Python","JavaScript","Java","C++"], a:1 },
+    { q:"What does HTML stand for?", o:["Hyper Text Markup Language","High Tech Modern Language","Hyperlinks and Text Markup Language","Home Tool Markup Language"], a:0 },
+    { q:"Which CSS framework is used in this website?", o:["Tailwind","Foundation","Bootstrap","Bulma"], a:2 },
+    { q:"Which of these is a database language?", o:["SQL","HTML","CSS","XML only"], a:0 },
+    { q:"Capital of India?", o:["Mumbai","New Delhi","Kolkata","Chennai"], a:1 }
+  ];
+  let idx = 0, score = 0, picked = null, answered = false;
+
+  const $ = id => document.getElementById(id);
+  const body = $('body'), nextBtn = $('next');
+
+  function show() {
+    const item = QUESTIONS[idx];
+    picked = null; answered = false;
+    $('qno').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    $('score').textContent = score;
+    $('bar').style.width = (idx / QUESTIONS.length * 100) + '%';
+    $('hint').textContent = 'Select an answer';
+    nextBtn.disabled = true;
+    nextBtn.innerHTML = idx === QUESTIONS.length - 1 ? 'Finish <i class="bi bi-flag-fill"></i>' : 'Next <i class="bi bi-arrow-right"></i>';
+
+    body.className = ''; void body.offsetWidth; body.className = 'q-body';
+    body.innerHTML = `<div class="question">${item.q}</div>`;
+    item.o.forEach((text, i) => {
+      const d = document.createElement('div');
+      d.className = 'choice';
+      d.innerHTML = `<span class="radio"></span>${text}`;
+      d.onclick = () => choose(i, d);
+      body.appendChild(d);
+    });
+  }
+
+  function choose(i, el) {
+    if (answered) return;
+    answered = true; picked = i;
+    const correct = QUESTIONS[idx].a;
+    body.querySelectorAll('.choice').forEach((c, j) => {
+      c.classList.add('locked');
+      if (j === correct) c.classList.add('correct');
+    });
+    if (i === correct) { score++; $('hint').textContent = 'Correct!'; }
+    else { el.classList.add('wrong'); $('hint').textContent = 'Oops, wrong answer.'; }
+    $('score').textContent = score;
+    nextBtn.disabled = false;
+  }
+
+  nextBtn.onclick = () => {
+    idx++;
+    if (idx < QUESTIONS.length) show(); else finish();
+  };
+
+  function finish() {
+    $('quiz').classList.add('d-none');
+    const pct = Math.round(score / QUESTIONS.length * 100);
+    const msg = pct === 100 ? 'Perfect score!' : pct >= 60 ? 'Great job!' : 'Keep practicing!';
+    const r = $('result');
+    r.classList.remove('d-none');
+    r.innerHTML = `
+      <i class="bi bi-trophy-fill big"></i>
+      <h3>${msg}</h3>
+      <div class="score-ring" style="--p:${pct}%"><span>${pct}%</span></div>
+      <p class="mb-3">You scored <strong>${score}</strong> out of <strong>${QUESTIONS.length}</strong>.</p>
+      <button class="btn btn-navy px-4" onclick="restart()"><i class="bi bi-arrow-repeat"></i> Try Again</button>`;
+  }
+
+  window.restart = () => {
+    idx = 0; score = 0;
+    $('result').classList.add('d-none');
+    $('quiz').classList.remove('d-none');
+    show();
+  };
+
+  // 3D tilt on card
+  const card = $('card');
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.transform = `perspective(1000px) rotateX(${((e.clientY - r.top) / r.height - .5) * -5}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 5}deg)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+
+  show();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduLearn - General Knowledge</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{--navy:#14357a;--navy-dark:#0f2a63;--blue:#3b82f6}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);background:#eef3ff;min-height:100vh;display:flex;flex-direction:column}
+
+  /* NAVBAR */
+  .navbar{background:#f3f7ff;box-shadow:0 2px 10px rgba(20,53,122,.08)}
+  .navbar-brand{font-weight:800;color:var(--navy)!important;display:flex;align-items:center;gap:8px}
+  .navbar-brand i{font-size:1.8rem}
+  .nav-link{color:var(--navy)!important;font-weight:600;font-size:.9rem}
+  .nav-link:hover{color:var(--blue)!important}
+  .btn-outline-navy{border:2px solid var(--navy);color:var(--navy);font-weight:600;border-radius:8px;background:#fff;transition:.3s}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff;border:2px solid var(--navy);font-weight:600;border-radius:8px;transition:.3s}
+  .btn-navy:hover{background:var(--navy-dark);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,53,122,.3)}
+
+  /* BANNER */
+  .banner{background:linear-gradient(120deg,#12306f,#1d4ba8);color:#fff;padding:34px 0;position:relative;overflow:hidden}
+  .banner::after{content:"";position:absolute;right:-60px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .banner .bulb{font-size:3.6rem;color:#ffc531;animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{transform:scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 14px #ffc531)}}
+  .banner h1{font-weight:800;margin:0;font-size:clamp(1.7rem,4vw,2.3rem)}
+  .banner p{margin:0;opacity:.9}
+
+  /* LAYOUT */
+  .layout{flex:1}
+  .side{background:#fff;border-radius:0 0 0 0;padding:22px 16px;height:100%;box-shadow:2px 0 14px rgba(20,53,122,.06)}
+  .cat-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#f2f6ff;color:var(--navy);
+    font-weight:600;padding:12px 16px;border-radius:10px;margin-bottom:10px;transition:.3s}
+  .cat-btn:hover{background:#dfe9ff;transform:translateX(6px)}
+  .cat-btn.active{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(20,53,122,.3)}
+  .cat-btn .dot{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+  .cat-btn.active .dot{background:#fff}
+
+  .content{padding:30px 24px}
+  .content h2{font-weight:800}
+  .q-card{background:#fff;border-radius:16px;padding:20px 22px;margin-bottom:18px;border:1px solid #e0e9ff;
+    box-shadow:0 6px 18px rgba(20,53,122,.08);animation:flip .6s both;transform-origin:top}
+  @keyframes flip{from{opacity:0;transform:perspective(800px) rotateX(-35deg) translateY(20px)}to{opacity:1;transform:none}}
+  .q-card h6{font-weight:700;margin-bottom:12px}
+  .opt{display:inline-flex;align-items:center;gap:8px;border:2px solid #d3e0fb;background:#f6f9ff;color:var(--navy);
+    border-radius:50px;padding:6px 18px 6px 8px;margin:0 8px 8px 0;font-weight:600;font-size:.92rem;transition:.25s}
+  .opt b{width:26px;height:26px;border-radius:50%;background:#dfe9ff;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+  .opt:hover:not(:disabled){transform:translateY(-3px) scale(1.04);border-color:var(--blue);box-shadow:0 6px 14px rgba(59,130,246,.25)}
+  .opt.correct{background:#dcfce7;border-color:#22c55e;color:#166534}
+  .opt.correct b{background:#22c55e;color:#fff}
+  .opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;animation:shake .4s}
+  .opt.wrong b{background:#ef4444;color:#fff}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* India map (CSS clip-path) */
+  .map-wrap{perspective:800px;text-align:center}
+  .india{width:210px;height:250px;margin:auto;position:relative;animation:sway 6s ease-in-out infinite;
+    filter:drop-shadow(0 14px 18px rgba(20,53,122,.3))}
+  .india .shape{position:absolute;inset:0;
+    background:linear-gradient(180deg,#ff9933 0 33%,#fff 33% 66%,#138808 66% 100%);
+    clip-path:polygon(38% 0,52% 4%,60% 10%,72% 8%,80% 18%,70% 26%,86% 30%,100% 36%,90% 44%,78% 44%,72% 54%,62% 56%,56% 72%,50% 100%,44% 72%,34% 62%,22% 58%,10% 50%,0 44%,14% 38%,20% 28%,30% 24%,28% 12%)}
+  .india .chakra{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+    border:3px solid #1d3f9a;background:repeating-conic-gradient(#1d3f9a 0 6deg,transparent 6deg 15deg);animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes sway{0%,100%{transform:rotateY(-20deg)}50%{transform:rotateY(20deg)}}
+
+  .progress{height:8px;background:#dbe6ff}
+  .progress-bar{background:linear-gradient(90deg,var(--blue),#06b6d4)}
+  footer{background:var(--navy);color:#fff;padding:14px 0;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill"></i> EduLearn</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">GK</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Quiz</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="#" class="btn btn-outline-navy btn-sm px-3">Login</a>
+        <a href="#" class="btn btn-navy btn-sm px-3">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="container d-flex align-items-center gap-3">
+    <i class="bi bi-lightbulb-fill bulb"></i>
+    <div>
+      <h1>General Knowledge</h1>
+      <p>Expand Your Knowledge Every Day!</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="container-fluid layout px-0">
+  <div class="row g-0 h-100">
+    <aside class="col-md-3 col-lg-2">
+      <div class="side" id="cats"></div>
+    </aside>
+    <main class="col-md-9 col-lg-10">
+      <div class="content">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center">
+              <h2 id="title">Indian GK</h2>
+              <small class="fw-semibold" id="count"></small>
+            </div>
+            <div class="progress mb-4"><div class="progress-bar" id="bar" style="width:0"></div></div>
+            <div id="qs"></div>
+            <button class="btn btn-navy px-4" id="next">Next Question <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="col-lg-4 d-none d-lg-block map-wrap">
+            <div class="india mt-4"><div class="shape"></div><div class="chakra"></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>&copy; <span id="yr"></span> EduLearn. All Rights Reserved.</span>
+    <span>Learn &bull; Grow &bull; Achieve</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // [question, [options], correctIndex]
+  const DATA = {
+    "Indian GK": [
+      ["Capital of India?", ["New Delhi","Mumbai","Kolkata","Chennai"], 0],
+      ["National animal of India?", ["Lion","Tiger","Elephant","Peacock"], 1],
+      ["National bird of India?", ["Sparrow","Parrot","Peacock","Eagle"], 2],
+      ["Which is the largest Indian state by area?", ["Rajasthan","Maharashtra","Karnataka","Gujarat"], 0],
+      ["What is the currency of India?", ["Dollar","Rupee","Taka","Yen"], 1],
+      ["Who was the first Prime Minister of India?", ["Sardar Patel","Jawaharlal Nehru","Lal Bahadur Shastri","Rajendra Prasad"], 1]
+    ],
+    "World GK": [
+      ["Which is the largest continent?", ["Africa","Europe","Asia","Australia"], 2],
+      ["Capital of Japan?", ["Seoul","Tokyo","Beijing","Bangkok"], 1],
+      ["Which is the largest ocean?", ["Atlantic","Indian","Arctic","Pacific"], 3],
+      ["Capital of France?", ["Paris","Rome","Madrid","Berlin"], 0],
+      ["Which is the smallest country in the world?", ["Monaco","Malta","Vatican City","San Marino"], 2],
+      ["Which country is known as the Land of the Rising Sun?", ["China","Japan","Thailand","Korea"], 1]
+    ],
+    "Science": [
+      ["Which planet is known as the Red Planet?", ["Venus","Mars","Jupiter","Saturn"], 1],
+      ["What is the chemical formula of water?", ["CO2","O2","H2O","NaCl"], 2],
+      ["Which gas do plants absorb for photosynthesis?", ["Oxygen","Nitrogen","Hydrogen","Carbon dioxide"], 3],
+      ["Which organelle is the powerhouse of the cell?", ["Nucleus","Mitochondria","Ribosome","Golgi body"], 1],
+      ["How many bones are there in an adult human body?", ["186","206","226","256"], 1],
+      ["Which force pulls objects towards the Earth?", ["Friction","Magnetism","Gravity","Tension"], 2]
+    ],
+    "Sports": [
+      ["How many players are there in a cricket team on the field?", ["9","10","11","12"], 2],
+      ["How often are the Olympic Games held?", ["Every 2 years","Every 3 years","Every 4 years","Every 5 years"], 2],
+      ["Wimbledon is associated with which sport?", ["Golf","Tennis","Football","Hockey"], 1],
+      ["Which country won the FIFA World Cup in 2022?", ["France","Brazil","Argentina","Germany"], 2],
+      ["How many players are there in a football team on the field?", ["9","10","11","12"], 2],
+      ["National sport commonly associated with Japan?", ["Sumo","Kabaddi","Baseball only","Polo"], 0]
+    ],
+    "Current Affairs": [
+      ["What does RBI stand for?", ["Reserve Bank of India","Royal Bank of India","Regional Bank of India","Rural Bank of India"], 0],
+      ["ISRO is related to which field?", ["Agriculture","Space research","Railways","Banking"], 1],
+      ["What does GST stand for?", ["General Sales Tax","Goods and Services Tax","Government Service Tax","Gross Sales Total"], 1],
+      ["UPI is mainly used for?", ["Digital payments","Weather forecast","Air travel","Online games"], 0],
+      ["What does AI stand for?", ["Automatic Input","Applied Internet","Artificial Intelligence","Advanced Index"], 2],
+      ["Who is the constitutional head of India?", ["Prime Minister","President","Chief Justice","Speaker"], 1]
+    ]
+  };
+  const PER_PAGE = 2;
+  const catsEl = document.getElementById('cats'), qsEl = document.getElementById('qs');
+  let current = "Indian GK", page = 0;
+
+  // Sidebar
+  Object.keys(DATA).forEach(name => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (name === current ? ' active' : '');
+    b.innerHTML = '<span class="dot"></span>' + name;
+    b.onclick = () => {
+      current = name; page = 0;
+      document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); render();
+    };
+    catsEl.appendChild(b);
+  });
+
+  function render() {
+    const list = DATA[current], start = page * PER_PAGE;
+    document.getElementById('title').textContent = current;
+    document.getElementById('count').textContent = `Set ${page + 1} of ${Math.ceil(list.length / PER_PAGE)}`;
+    document.getElementById('bar').style.width = ((page + 1) / Math.ceil(list.length / PER_PAGE) * 100) + '%';
+    qsEl.innerHTML = '';
+    list.slice(start, start + PER_PAGE).forEach((q, i) => {
+      const card = document.createElement('div');
+      card.className = 'q-card'; card.style.animationDelay = (i * .15) + 's';
+      card.innerHTML = `<h6>${start + i + 1}. ${q[0]}</h6>`;
+      q[1].forEach((o, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt';
+        btn.innerHTML = `<b>${'ABCD'[idx]}</b>${o}`;
+        btn.onclick = () => {
+          card.querySelectorAll('.opt').forEach((x, j) => {
+            x.disabled = true;
+            if (j === q[2]) x.classList.add('correct');
+          });
+          if (idx !== q[2]) btn.classList.add('wrong');
+        };
+        card.appendChild(btn);
+      });
+      qsEl.appendChild(card);
+    });
+  }
+
+  document.getElementById('next').onclick = () => {
+    page = (page + 1) % Math.ceil(DATA[current].length / PER_PAGE);
+    render();
+  };
+  render();
+</script>
+</body>
+</html>

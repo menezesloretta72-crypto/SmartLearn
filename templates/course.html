@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduLearn - Our Courses</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{--navy:#14357a;--navy-dark:#0f2a63;--blue:#3b82f6}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);
+    background:linear-gradient(135deg,#eaf1ff 0%,#d6e4ff 100%);
+    min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden
+  }
+  .blob{position:fixed;border-radius:50%;background:rgba(255,255,255,.5);z-index:0;animation:drift 12s ease-in-out infinite}
+  .b1{width:420px;height:420px;left:-120px;top:15%}
+  .b2{width:300px;height:300px;right:-80px;bottom:-60px;animation-delay:3s}
+  @keyframes drift{50%{transform:translate(30px,-30px) scale(1.08)}}
+
+  /* NAVBAR */
+  .navbar{background:#f3f7ff;box-shadow:0 2px 10px rgba(20,53,122,.08);position:relative;z-index:5}
+  .navbar-brand{font-weight:800;color:var(--navy)!important;display:flex;align-items:center;gap:8px}
+  .navbar-brand i{font-size:1.8rem}
+  .nav-link{color:var(--navy)!important;font-weight:600;font-size:.9rem}
+  .nav-link:hover{color:var(--blue)!important}
+  .btn-outline-navy{border:2px solid var(--navy);color:var(--navy);font-weight:600;border-radius:8px;background:#fff;transition:.3s}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff;border:2px solid var(--navy);font-weight:600;border-radius:8px;transition:.3s}
+  .btn-navy:hover{background:var(--navy-dark);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,53,122,.3)}
+
+  main{flex:1;position:relative;z-index:2;padding:60px 0}
+  .page-title{font-weight:800;font-size:clamp(2rem,5vw,2.8rem);margin-bottom:4px}
+  .page-sub{color:#2b4a8f;font-weight:500}
+
+  /* COURSE CARDS */
+  .tilt-wrap{perspective:1000px}
+  .course-card{
+    background:#fff;border-radius:18px;padding:34px 20px 26px;text-align:center;height:100%;
+    border:1px solid #e3ecff;box-shadow:0 8px 24px rgba(20,53,122,.1);
+    transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;position:relative;overflow:hidden
+  }
+  .course-card:hover{box-shadow:0 22px 48px rgba(59,130,246,.3)}
+  .course-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.15),transparent 55%);
+    opacity:0;transition:.3s
+  }
+  .course-card:hover::before{opacity:1}
+  .course-card .ico{font-size:4rem;display:inline-block;transform:translateZ(50px);transition:.6s}
+  .course-card:hover .ico{transform:translateZ(60px) rotateY(360deg)}
+  .course-card h5{font-weight:800;margin:14px 0 6px;transform:translateZ(30px)}
+  .course-card p{color:#4b5f8f;font-size:.9rem;transform:translateZ(20px)}
+  .view-link{font-weight:700;font-size:.9rem;color:var(--navy);text-decoration:none;transform:translateZ(30px);display:inline-block}
+  .view-link i{transition:.3s;display:inline-block}
+  .view-link:hover i{transform:translateX(6px)}
+  .c-green{color:#16a34a}.c-blue{color:#2563eb}.c-gold{color:#f5a800}
+
+  footer{background:var(--navy);color:#fff;padding:16px 0;font-size:.85rem;position:relative;z-index:2}
+
+  .reveal{opacity:0;transform:translateY(50px) rotateX(12deg);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill"></i> EduLearn</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Quiz</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="#" class="btn btn-outline-navy btn-sm px-3">Login</a>
+        <a href="#" class="btn btn-navy btn-sm px-3">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- COURSES -->
+<main>
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h1 class="page-title">Our Courses</h1>
+      <p class="page-sub">Learn, Practice and Grow</p>
+    </div>
+
+    <div class="row g-4 justify-content-center tilt-wrap">
+      <div class="col-sm-8 col-md-6 col-lg-4 reveal">
+        <div class="course-card">
+          <i class="bi bi-globe-americas ico c-green"></i>
+          <h5>General Knowledge</h5>
+          <p>Explore India and the world, science, sports and current affairs.</p>
+          <a href="#" class="view-link">View Course <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-8 col-md-6 col-lg-4 reveal">
+        <div class="course-card">
+          <i class="bi bi-laptop ico c-blue"></i>
+          <h5>Programming</h5>
+          <p>Start coding with Python, Java and C through simple lessons.</p>
+          <a href="#" class="view-link">View Course <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-8 col-md-6 col-lg-4 reveal">
+        <div class="course-card">
+          <i class="bi bi-trophy-fill ico c-gold"></i>
+          <h5>Quiz Practice</h5>
+          <p>Test your knowledge with practice quizzes and track your score.</p>
+          <a href="#" class="view-link">View Course <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <span>&copy; <span id="yr"></span> EduLearn. All Rights Reserved.</span>
+    <span>Learn &bull; Grow &bull; Achieve</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; io.observe(el); });
+
+  // 3D tilt on cards
+  document.querySelectorAll('.course-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.transform = `rotateX(${((y / r.height) - .5) * -14}deg) rotateY(${((x / r.width) - .5) * 14}deg) scale(1.03)`;
+      card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+</script>
+</body>
+</html>
